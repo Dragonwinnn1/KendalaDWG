@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backoffice Kendala (CRUD)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <button id="navCreate" class="active">📝 Input Baru</button>
+            <button id="navHistory">📜 Histori Kendala</button>
+        </nav>
+
+        <div id="viewCreate" class="content-view active">
+            <h1>📝 Input Kendala Baru</h1>
+            <p>Isi formulir di bawah ini untuk mencatat kendala atau permintaan baru.</p>
+            
+            <form id="kendalaForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="kendala">Kategori Kendala:</label>
+                    <select id="kendala" name="kendala" required>
+                        <option value="" disabled selected>-- Pilih Kategori --</option>
+                        <option value="Bug Tampilan (UI)">NOMOR REKENING TIDAK VALID</option>
+                        <option value="Error Logika (Fungsi)">E WALLET BELUM PREMIUM</option>
+                        <option value="Permintaan Fitur Baru">NAMA REKENING BERBEDA</option>
+                        <option value="Ewallet limit">E WALLET LIMIT</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="keterangan">Keterangan Detail:</label>
+                    <textarea id="keterangan" name="keterangan" rows="6" required></textarea>
+                </div>
+                <button type="submit" id="submitButton">Kirim Kendala</button>
+                <p id="responseMessage" class="message-area"></p>
+            </form>
+        </div>
+
+        <div id="viewHistory" class="content-view">
+            <h1>📜 Histori Kendala</h1>
+            <p id="historyStatus" class="message-area loading">Memuat data...</p>
+            
+            <div class="table-container">
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Timestamp</th>
+                            <th>Username</th>
+                            <th>Kendala</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+    </body>
+</html>
